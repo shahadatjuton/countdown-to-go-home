@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✈️ Journey to Forever 💍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .plane {
+            position: absolute;
+            font-size: 40px;
+            animation: fly 15s linear infinite;
+            opacity: 0.3;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 8s ease-in-out infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes fly {
+            0% {
+                left: -100px;
+                top: 20%;
+            }
+            100% {
+                left: 110%;
+                top: 60%;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(10deg);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+        }
+
+        .icon-header {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .time-unit {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 15px 10px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .time-unit:hover {
+            transform: translateY(-5px);
+        }
+
+        .time-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            display: block;
+            line-height: 1;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .time-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.9);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #764ba2;
+            font-weight: 300;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #667eea;
+        }
+
+        .emoji-line {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+
+        .flight-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(79, 172, 254, 0.3);
+            color: white;
+        }
+
+        .flight-header {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .airport {
+            flex: 1;
+            text-align: center;
+        }
+
+        .airport-code {
+            font-size: 24px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .airport-city {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .plane-icon {
+            font-size: 28px;
+            animation: flyAcross 2s ease-in-out infinite;
+        }
+
+        @keyframes flyAcross {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(10px);
+            }
+        }
+
+        .flight-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 10px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .date-display {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+                width: 95%;
+            }
+
+            .icon-header {
+                font-size: 40px;
+                margin-bottom: 10px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
+
+            .emoji-line {
+                font-size: 16px;
+                margin: 10px 0;
+            }
+
+            .flight-info {
+                padding: 15px;
+                margin: 15px 0;
+            }
+
+            .flight-header {
+                font-size: 14px;
+                gap: 8px;
+            }
+
+            .airport-code {
+                font-size: 20px;
+            }
+
+            .airport-city {
+                font-size: 10px;
+            }
+
+            .plane-icon {
+                font-size: 24px;
+            }
+
+            .flight-details {
+                gap: 8px;
+            }
+
+            .detail-label {
+                font-size: 9px;
+            }
+
+            .detail-value {
+                font-size: 12px;
+            }
+
+            .date-display {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            .countdown {
+                gap: 8px;
+                margin: 15px 0;
+            }
+
+            .time-unit {
+                padding: 12px 8px;
+            }
+
+            .time-value {
+                font-size: 28px;
+                margin-bottom: 5px;
+            }
+
+            .time-label {
+                font-size: 9px;
+            }
+
+            .message {
+                font-size: 15px;
+                margin-top: 15px;
+            }
+
+            .footer {
+                font-size: 12px;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px 10px;
+            }
+
+            .icon-header {
+                font-size: 35px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .subtitle {
+                font-size: 12px;
+            }
+
+            .emoji-line {
+                font-size: 14px;
+            }
+
+            .flight-header {
+                font-size: 12px;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .airport-code {
+                font-size: 18px;
+            }
+
+            .airport-city {
+                font-size: 9px;
+            }
+
+            .plane-icon {
+                font-size: 20px;
+            }
+
+            .flight-details {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .detail-value {
+                font-size: 14px;
+            }
+
+            .countdown {
+                gap: 6px;
+            }
+
+            .time-unit {
+                padding: 10px 5px;
+            }
+
+            .time-value {
+                font-size: 24px;
+            }
+
+            .time-label {
+                font-size: 8px;
+            }
+
+            .message {
+                font-size: 13px;
+            }
+
+            .footer {
+                font-size: 11px;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 1024px) {
+            .container {
+                width: 85%;
+                padding: 25px 30px;
+            }
+
+            .time-value {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="plane" style="animation-delay: 0s;">✈️</div>
+        <div class="plane" style="animation-delay: 5s; top: 40%;">✈️</div>
+        <div class="plane" style="animation-delay: 10s; top: 70%;">✈️</div>
+        <div class="heart" style="left: 10%; animation-delay: 0s;">💕</div>
+        <div class="heart" style="left: 30%; animation-delay: 2s;">💖</div>
+        <div class="heart" style="left: 50%; animation-delay: 4s;">💗</div>
+        <div class="heart" style="left: 70%; animation-delay: 6s;">💝</div>
+        <div class="heart" style="left: 90%; animation-delay: 1s;">💞</div>
+    </div>
+
+    <div class="container">
+        <div class="icon-header">✈️💍</div>
+        <h1>Journey to Forever</h1>
+        <div class="subtitle">Flying Home to Happily Ever After</div>
+
+        <div class="emoji-line">🛫 ❤️ 🏠 💒 👰 🤵 💐</div>
+
+        <div class="flight-info">
+            <div class="flight-header">
+                <span>🎫</span>
+                <span>FLIGHT DEPARTURE</span>
+                <span>✈️</span>
+            </div>
+
+            <div class="route">
+                <div class="airport">
+                    <span class="airport-code">BER</span>
+                    <span class="airport-city">Berlin Brandenburg<br>Germany 🇩🇪</span>
+                </div>
+
+                <div class="plane-icon">✈️</div>
+
+                <div class="airport">
+                    <span class="airport-code">DAC</span>
+                    <span class="airport-city">Dhaka<br>Bangladesh 🇧🇩</span>
+                </div>
+            </div>
+
+            <div class="flight-details">
+                <div class="detail-item">
+                    <div class="detail-label">Duration</div>
+                    <div class="detail-value">21h 50m</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Stops</div>
+                    <div class="detail-value">1 Stop</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Departure</div>
+                    <div class="detail-value">14:55</div>
+                </div>
+            </div>
+
+            <div class="date-display">
+                📅 Saturday, December 20, 2025
+            </div>
+        </div>
+
+        <div class="countdown" id="countdown">
+            <div class="time-unit">
+                <span class="time-value" id="days">00</span>
+                <span class="time-label">Days</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="hours">00</span>
+                <span class="time-label">Hours</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="minutes">00</span>
+                <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-unit">
+                <span class="time-value" id="seconds">00</span>
+                <span class="time-label">Seconds</span>
+            </div>
+        </div>
+
+        <div class="message" id="message">
+            Until Takeoff to Forever 💕
+        </div>
+
+        <div class="footer">
+            <p>✨ Flying home to start our forever together ✨</p>
+        </div>
+    </div>
+
+    <script>
+        // Flight Departure: Saturday, December 20, 2025 at 14:55 (Berlin time)
+        const targetDate = new Date('2025-12-20T14:55:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                document.getElementById('message').textContent = '✈️ Boarding Now! On My Way Home! 🏠💕';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Update countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
